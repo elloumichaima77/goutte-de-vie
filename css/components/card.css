@@ -1,0 +1,135 @@
+/* ==========================================================
+   Composant : carte + grille de cartes
+   La container query adapte la carte à la place DISPONIBLE
+   (et non à la taille de l'écran).
+   ========================================================== */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-md);
+  padding: 0;
+  list-style: none;
+
+  /* Variante "à la une" : la 1re carte prend toute la largeur.
+     Grâce à la container query, elle passe alors en format horizontal. */
+  &.card-grid--featured {
+    grid-template-columns: 1fr;
+
+    @media (min-width: 40em) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+/* Chaque élément de la grille devient un conteneur nommé "card" */
+.card-grid__item {
+  container: card / inline-size;
+}
+
+.card {
+  position: relative; /* pour le lien étendu à toute la carte */
+  display: grid;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+
+  /* Micro-interaction : la carte se soulève */
+  &:hover,
+  &:focus-within {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* Focus clavier visible sur toute la carte */
+  &:has(.card__link:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  .card__media {
+    display: block;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: transform var(--transition-base);
+    }
+  }
+
+  &:hover .card__media img {
+    transform: scale(1.05);
+  }
+
+  .card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+  }
+
+  .card__title {
+    font-size: var(--size-lg);
+  }
+
+  .card__link {
+    color: var(--color-text);
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: none; /* le contour est porté par la carte */
+    }
+
+    /* Toute la carte devient cliquable */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  .card__text {
+    color: var(--color-text-muted);
+  }
+
+  .card__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    margin-block-start: auto;
+    font-size: var(--size-sm);
+    color: var(--color-text-muted);
+  }
+}
+
+/* Container query : si la carte dispose d'au moins 32rem,
+   l'image passe à gauche du texte. */
+@container card (min-width: 32rem) {
+  .card {
+    grid-template-columns: 2fr 3fr;
+
+    .card__media {
+      height: 100%;
+    }
+
+    .card__media img {
+      aspect-ratio: auto;
+    }
+
+    .card__body {
+      justify-content: center;
+    }
+  }
+}
