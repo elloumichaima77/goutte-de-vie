@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centre de don Tunis Centre | Goutte de Vie</title>
+  <meta name="description" content="Fiche détaillée d'un centre de don du sang : adresse, horaires, accès et groupes sanguins recherchés.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- 2 polices maximum : DM Sans (titres) et Inter (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&amp;family=Inter:wght@400;600;700&amp;display=swap">
+
+  <link rel="stylesheet" href="css/main.css">
+
+  <!-- Applique le thème mémorisé avant l'affichage (évite un flash) -->
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme) document.documentElement.dataset.theme = theme;
+    } catch (error) {}
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <svg class="icon logo__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#logo"></use></svg>
+        <span>Goutte de Vie</span>
+      </a>
+
+      <div class="site-header__actions">
+        <!-- Boutons cachés par défaut : JavaScript les affiche -->
+        <button class="button button--icon theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>
+          <svg class="icon icon--moon" aria-hidden="true"><use href="assets/icons/sprite.svg#moon"></use></svg>
+          <svg class="icon icon--sun" aria-hidden="true"><use href="assets/icons/sprite.svg#sun"></use></svg>
+          <span class="visually-hidden">Mode sombre</span>
+        </button>
+        <button class="button button--outline menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" hidden>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#menu"></use></svg>
+          Menu
+        </button>
+      </div>
+
+      <nav class="nav" id="site-nav" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Accueil</a></li>
+          <li><a class="nav__link" href="centres.html">Centres</a></li>
+          <li><a class="nav__link" href="don.html">Le don</a></li>
+          <li><a class="nav__link" href="rendez-vous.html">Prendre rendez-vous</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="container">
+      <div class="page-header">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <ol class="breadcrumb__list">
+      <li class="breadcrumb__item"><a href="index.html">Accueil</a></li>
+      <li class="breadcrumb__item"><a href="centres.html">Centres</a></li>
+      <li class="breadcrumb__item" aria-current="page" data-field="nom">Centre de don Tunis Centre</li>
+    </ol>
+  </nav>
+      </div>
+
+      <!-- Contenu par défaut (Tunis Centre). Avec ?id=… dans l'URL, JS le remplace
+           par le centre correspondant lu dans data/centres.json -->
+      <article class="centre" data-centre>
+        <picture class="centre__media">
+          <source type="image/webp" srcset="assets/images/tunis-centre-400.webp 400w, assets/images/tunis-centre-800.webp 800w" sizes="(min-width: 64em) 30vw, (min-width: 48em) 50vw, 100vw" data-field="image-source">
+          <img src="assets/images/tunis-centre-800.jpg" width="800" height="600" alt="Illustration d'un centre de don avec une goutte rouge sur la façade" loading="lazy" decoding="async" data-field="image">
+        </picture>
+
+        <div class="centre__content">
+          <span class="badge" data-field="typeLabel">Centre fixe</span>
+          <h1 data-field="nom">Centre de don Tunis Centre</h1>
+          <p class="centre__job" data-field="ville">Tunis</p>
+          <p data-field="description">Le plus grand centre de la ville accueille les donneurs toute la semaine, avec ou sans rendez-vous.</p>
+
+          <h2 class="centre__subtitle">Le centre</h2>
+          <p data-field="details">Huit fauteuils de prélèvement, un espace collation et une équipe de médecins et d'infirmiers dédiée au premier don.</p>
+
+          <h2 class="centre__subtitle" id="besoins-titre">Groupes recherchés en priorité</h2>
+          <ul class="centre__besoins" aria-labelledby="besoins-titre" data-field="besoins">
+            <li class="badge badge--blood">O-</li>
+            <li class="badge badge--blood">O+</li>
+            <li class="badge badge--blood">A-</li>
+          </ul>
+        </div>
+
+        <aside class="info-box" aria-labelledby="infos-titre">
+          <h2 class="info-box__title" id="infos-titre">Infos pratiques</h2>
+          <dl class="info-box__list">
+            <div class="info-box__row">
+              <dt><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#pin"></use></svg> Adresse</dt>
+              <dd data-field="adresse">12, rue de la Santé, Tunis</dd>
+            </div>
+            <div class="info-box__row">
+              <dt><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#clock"></use></svg> Horaires</dt>
+              <dd data-field="horaires">Du lundi au samedi, 8 h – 17 h</dd>
+            </div>
+            <div class="info-box__row">
+              <dt><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#route"></use></svg> Accès</dt>
+              <dd data-field="acces">Métro léger, station République (5 min à pied)</dd>
+            </div>
+          </dl>
+          <a class="button" href="rendez-vous.html?centre=tunis-centre" data-field="rendez-vous">Prendre rendez-vous</a>
+          <a href="centres.html">← Retour à la liste des centres</a>
+        </aside>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div>
+          <p class="logo"><svg class="icon logo__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#logo"></use></svg><span>Goutte de Vie</span></p>
+          <p class="site-footer__text">Projet étudiant d'intégration web. Les centres présentés sont fictifs ; les informations médicales sont données à titre indicatif.</p>
+        </div>
+
+        <nav aria-label="Liens du pied de page">
+          <h2 class="site-footer__title">Plan du site</h2>
+          <ul class="site-footer__list">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="centres.html">Centres de don</a></li>
+            <li><a href="don.html">Le don étape par étape</a></li>
+            <li><a href="rendez-vous.html">Prendre rendez-vous</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="site-footer__title">Contact</h2>
+          <address>
+            Réseau Goutte de Vie, Tunis<br>
+            <a href="mailto:contact@goutte-de-vie.example">contact@goutte-de-vie.example</a>
+          </address>
+        </div>
+      </div>
+
+      <p class="site-footer__copy">© 2026 Goutte de Vie – Pour donner réellement votre sang, adressez-vous au Centre national de transfusion sanguine.</p>
+    </div>
+  </footer>
+</body>
+</html>
