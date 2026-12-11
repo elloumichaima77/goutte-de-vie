@@ -1,6 +1,7 @@
 // ==========================================================
 // Filtre des centres de don par type + recherche par ville
 // + synchronisation avec l'URL (?type=...&q=...)
+// + bouton de réinitialisation
 //
 // - Les cartes sont dans le HTML : sans JS, tout reste visible.
 // - aria-pressed indique le filtre actif.
@@ -18,6 +19,7 @@ export function initFilter() {
   const status = document.querySelector("[data-filter-status]");
   const search = document.querySelector("[data-filter-search]");
   const searchBox = document.querySelector("[data-search-box]");
+  const resetBtn = filter.querySelector("[data-filter-reset]");
 
   const params = new URLSearchParams(window.location.search);
   const initialTypeParam = params.get("type");
@@ -72,6 +74,10 @@ export function initFilter() {
         : `${count} centre${plural} affiché${plural}`;
     }
 
+    if (resetBtn) {
+      resetBtn.hidden = currentType === "tous" && text === "";
+    }
+
     syncUrl();
   }
 
@@ -90,8 +96,15 @@ export function initFilter() {
   // Délégation d'événement : un seul écouteur pour tous les boutons
   filter.addEventListener("click", (event) => {
     const button = event.target.closest("[data-filter-value]");
-    if (!button) return;
-    selectType(button.dataset.filterValue);
+    if (button) {
+      selectType(button.dataset.filterValue);
+      return;
+    }
+
+    if (event.target.closest("[data-filter-reset]")) {
+      if (search) search.value = "";
+      selectType("tous");
+    }
   });
 
   if (search) search.addEventListener("input", apply);
