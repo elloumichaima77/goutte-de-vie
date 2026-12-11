@@ -31,8 +31,8 @@
 
 /* ---------- Composants : fiche centre, étapes du don, FAQ (Eya) ---------- */
 @import url("components/centre.css") layer(components);   /* ← à décommenter par Eya */
-/* @import url("components/timeline.css") layer(components); */   /* ← à décommenter par Eya */
-/* @import url("components/accordion.css") layer(components); */   /* ← à décommenter par Eya */
+@import url("components/timeline.css") layer(components);   /* ← à décommenter par Eya */
+@import url("components/accordion.css") layer(components);   /* ← à décommenter par Eya */
 
 /* ---------- Utilitaires (Chaima) ---------- */
 @import url("utilities.css") layer(utilities);
