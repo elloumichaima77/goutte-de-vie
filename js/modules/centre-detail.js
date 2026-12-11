@@ -27,6 +27,30 @@ function renderBesoins(page, besoins) {
   });
 }
 
+// Cache la fiche et affiche le message « Centre introuvable »
+function showMissing(page) {
+  page.hidden = true;
+  document.querySelector("[data-centre-missing]").hidden = false;
+  setText("nom", "Centre introuvable");
+  document.title = "Centre introuvable | Goutte de Vie";
+}
+
+// Remplit les liens vers le centre précédent et le centre suivant
+function renderNav(centres, index) {
+  const nav = document.querySelector("[data-centre-nav]");
+  if (!nav) return;
+
+  const previous = centres.at(index - 1); // pour le 1er centre : le dernier
+  const next = centres.at((index + 1) % centres.length); // après le dernier : le 1er
+
+  for (const [key, target] of [["previous", previous], ["next", next]]) {
+    const link = nav.querySelector(`[data-nav="${key}"]`);
+    link.href = `centre.html?id=${encodeURIComponent(target.id)}`;
+    link.querySelector("[data-nav-name]").textContent = target.nom;
+  }
+  nav.hidden = false;
+}
+
 function render(page, centre) {
   document.title = `${centre.nom} | Goutte de Vie`;
 
@@ -59,9 +83,15 @@ export async function initCentreDetail() {
     if (!response.ok) throw new Error(`Erreur HTTP ${response.status}`);
 
     const centres = await response.json();
-    const centre = centres.find((item) => item.id === id);
+    const index = centres.findIndex((item) => item.id === id);
 
-    if (centre) render(page, centre);
+    if (index === -1) {
+      showMissing(page);
+      return;
+    }
+
+    render(page, centres[index]);
+    renderNav(centres, index);
   } catch (error) {
     console.error("Impossible de charger les centres :", error);
   }
