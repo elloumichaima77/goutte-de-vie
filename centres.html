@@ -71,6 +71,11 @@
           Huit lieux pour donner votre sang : centres fixes, points de collecte à l'hôpital et bus du don. Filtrez par type pour trouver le plus pratique.
         </p>
       </div>
+      <!-- Recherche par ville : cachée sans JavaScript -->
+      <div class="field filter-search" data-search-box hidden>
+        <label class="field__label" for="recherche">Rechercher une ville</label>
+        <input class="field__input" type="search" id="recherche" placeholder="Exemple : Sousse" data-filter-search>
+      </div>
 
       <!-- Filtres : cachés sans JavaScript (toutes les cartes restent visibles) -->
       <div class="filter" role="group" aria-label="Filtrer par type de centre" data-filter hidden>
@@ -78,6 +83,7 @@
           <button class="filter__button" type="button" data-filter-value="fixe" aria-pressed="false">Centre fixe</button>
           <button class="filter__button" type="button" data-filter-value="hopital" aria-pressed="false">À l'hôpital</button>
           <button class="filter__button" type="button" data-filter-value="mobile" aria-pressed="false">Collecte mobile</button>
+          <button class="filter__reset" type="button" data-filter-reset hidden>Réinitialiser</button>
       </div>
       <p class="filter-status" role="status" data-filter-status>8 centres affichés</p>
 
