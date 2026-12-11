@@ -55,6 +55,17 @@ export function initForm() {
     select.value = centreId;
   }
 
+  // Compteur de caractères du message
+  const message = form.querySelector("#message");
+  const compteur = form.querySelector("#message-compteur");
+  if (message && compteur) {
+    const updateCompteur = () => {
+      compteur.textContent = `${message.value.length} / ${message.maxLength}`;
+    };
+    message.addEventListener("input", updateCompteur);
+    form.addEventListener("reset", () => setTimeout(updateCompteur));
+  }
+
   // Vérification quand l'utilisateur quitte ou modifie un champ
   fields.forEach((field) => {
     field.addEventListener("change", () => validateField(field));

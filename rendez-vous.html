@@ -148,8 +148,9 @@
 
             <div class="field">
               <label class="field__label" for="message">Message <span class="field__hint">(facultatif)</span></label>
-              <textarea class="field__input" id="message" name="message" rows="4" aria-describedby="message-hint"></textarea>
+              <textarea class="field__input" id="message" name="message" rows="4" maxlength="300" aria-describedby="message-hint message-compteur"></textarea>
               <p class="field__hint" id="message-hint">Une question, un besoin particulier (accessibilité, accompagnement…) ?</p>
+              <p class="field__hint" id="message-compteur">0 / 300</p>
             </div>
           </fieldset>
 
