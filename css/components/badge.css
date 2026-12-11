@@ -1,0 +1,20 @@
+/* Composant : badge (type de centre, groupe sanguin) */
+
+.badge {
+  display: inline-block;
+  padding: 0.15em 0.75em;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  font-size: var(--size-sm);
+  font-weight: 600;
+}
+
+/* Variante : groupe sanguin recherché (contour rouge) */
+.badge.badge--blood {
+  min-width: 2.75rem;
+  text-align: center;
+  background: transparent;
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+}
