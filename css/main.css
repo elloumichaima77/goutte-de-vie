@@ -25,9 +25,9 @@
 /* @import url("components/form.css") layer(components); */   /* ← à décommenter par Kmar */
 
 /* ---------- Composants : cartes et filtres (Baya) ---------- */
-/* @import url("components/card.css") layer(components); */   /* ← à décommenter par Baya */
-/* @import url("components/filter.css") layer(components); */   /* ← à décommenter par Baya */
-/* @import url("components/breadcrumb.css") layer(components); */   /* ← à décommenter par Baya */
+@import url("components/card.css") layer(components);   /* ← à décommenter par Baya */
+@import url("components/filter.css") layer(components);   /* ← à décommenter par Baya */
+@import url("components/breadcrumb.css") layer(components);   /* ← à décommenter par Baya */
 
 /* ---------- Composants : fiche centre, étapes du don, FAQ (Eya) ---------- */
 /* @import url("components/centre.css") layer(components); */   /* ← à décommenter par Eya */

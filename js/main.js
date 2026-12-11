@@ -17,9 +17,9 @@ initMenu();
 // initForm();
 
 // ---------- Filtre des centres (Baya) ----------
-// import { initFilter } from "./modules/filter.js";
+import { initFilter } from "./modules/filter.js";
 
-// initFilter();
+initFilter();
 
 // ---------- Fiche d'un centre (Eya) ----------
 // import { initCentreDetail } from "./modules/centre-detail.js";

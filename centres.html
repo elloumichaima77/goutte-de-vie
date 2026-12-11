@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centres de don | Goutte de Vie</title>
+  <meta name="description" content="La liste des centres fixes, des points de collecte à l'hôpital et des collectes mobiles du réseau Goutte de Vie.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- 2 polices maximum : DM Sans (titres) et Inter (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&amp;family=Inter:wght@400;600;700&amp;display=swap">
+
+  <link rel="stylesheet" href="css/main.css">
+
+  <!-- Applique le thème mémorisé avant l'affichage (évite un flash) -->
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme) document.documentElement.dataset.theme = theme;
+    } catch (error) {}
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <svg class="icon logo__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#logo"></use></svg>
+        <span>Goutte de Vie</span>
+      </a>
+
+      <div class="site-header__actions">
+        <!-- Boutons cachés par défaut : JavaScript les affiche -->
+        <button class="button button--icon theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>
+          <svg class="icon icon--moon" aria-hidden="true"><use href="assets/icons/sprite.svg#moon"></use></svg>
+          <svg class="icon icon--sun" aria-hidden="true"><use href="assets/icons/sprite.svg#sun"></use></svg>
+          <span class="visually-hidden">Mode sombre</span>
+        </button>
+        <button class="button button--outline menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" hidden>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#menu"></use></svg>
+          Menu
+        </button>
+      </div>
+
+      <nav class="nav" id="site-nav" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Accueil</a></li>
+          <li><a class="nav__link" href="centres.html" aria-current="page">Centres</a></li>
+          <li><a class="nav__link" href="don.html">Le don</a></li>
+          <li><a class="nav__link" href="rendez-vous.html">Prendre rendez-vous</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="container">
+      <div class="page-header">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <ol class="breadcrumb__list">
+      <li class="breadcrumb__item"><a href="index.html">Accueil</a></li>
+      <li class="breadcrumb__item" aria-current="page">Centres</li>
+    </ol>
+  </nav>
+        <h1>Centres de don</h1>
+        <p class="text-muted">
+          Huit lieux pour donner votre sang : centres fixes, points de collecte à l'hôpital et bus du don. Filtrez par type pour trouver le plus pratique.
+        </p>
+      </div>
+
+      <!-- Filtres : cachés sans JavaScript (toutes les cartes restent visibles) -->
+      <div class="filter" role="group" aria-label="Filtrer par type de centre" data-filter hidden>
+          <button class="filter__button" type="button" data-filter-value="tous" aria-pressed="true">Tous</button>
+          <button class="filter__button" type="button" data-filter-value="fixe" aria-pressed="false">Centre fixe</button>
+          <button class="filter__button" type="button" data-filter-value="hopital" aria-pressed="false">À l'hôpital</button>
+          <button class="filter__button" type="button" data-filter-value="mobile" aria-pressed="false">Collecte mobile</button>
+      </div>
+      <p class="filter-status" role="status" data-filter-status>8 centres affichés</p>
+
+      <ul class="card-grid u-pb-xl">
+        <li class="card-grid__item" data-category="fixe">
+          <article class="card">
+            <picture class="card__media">
+              <source type="image/webp" srcset="assets/images/tunis-centre-400.webp 400w, assets/images/tunis-centre-800.webp 800w" sizes="(min-width: 72rem) 22rem, (min-width: 48em) 45vw, 100vw">
+              <img src="assets/images/tunis-centre-800.jpg" width="800" height="600" alt="Illustration d'un centre de don avec une goutte rouge sur la façade" loading="lazy" decoding="async">
+            </picture>
+            <div class="card__body">
+              <span class="badge">Centre fixe</span>
+              <h2 class="card__title">
+                <a class="card__link" href="centre.html?id=tunis-centre">Centre de don Tunis Centre</a>
+              </h2>
+              <p class="card__text">Le plus grand centre de la ville accueille les donneurs toute la semaine, avec ou sans rendez-vous.</p>
+              <p class="card__meta"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#pin"></use></svg> Tunis</p>
+            </div>
+          </article>
+        </li>
+        <li class="card-grid__item" data-category="fixe">
+          <article class="card">
+            <picture class="card__media">
+              <source type="image/webp" srcset="assets/images/el-menzah-400.webp 400w, assets/images/el-menzah-800.webp 800w" sizes="(min-width: 72rem) 22rem, (min-width: 48em) 45vw, 100vw">
+              <img src="assets/images/el-menzah-800.jpg" width="800" height="600" alt="Illustration d'un bâtiment moderne aux fenêtres bleues, une goutte rouge au-dessus de l'entrée" loading="lazy" decoding="async">
+            </picture>
+            <div class="card__body">
+              <span class="badge">Centre fixe</span>
+              <h2 class="card__title">
+                <a class="card__link" href="centre.html?id=el-menzah">Centre de don El Menzah</a>
+              </h2>
+              <p class="card__text">Un centre lumineux et calme, apprécié des familles, avec un parking réservé aux donneurs.</p>
+              <p class="card__meta"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#pin"></use></svg> Ariana</p>
+            </div>
+          </article>
+        </li>
+        <li class="card-grid__item" data-category="hopital">
+          <article class="card">
+            <picture class="card__media">
+              <source type="image/webp" srcset="assets/images/clinique-amandiers-400.webp 400w, assets/images/clinique-amandiers-800.webp 800w" sizes="(min-width: 72rem) 22rem, (min-width: 48em) 45vw, 100vw">
+              <img src="assets/images/clinique-amandiers-800.jpg" width="800" height="600" alt="Illustration d'une clinique avec un panneau H et des amandiers en fleur" loading="lazy" decoding="async">
+            </picture>
+            <div class="card__body">
+              <span class="badge">À l'hôpital</span>
+              <h2 class="card__title">
+                <a class="card__link" href="centre.html?id=clinique-amandiers">Point de collecte Clinique des Amandiers</a>
+              </h2>
+              <p class="card__text">Installé au cœur de la clinique, ce point de collecte approvisionne directement les services de chirurgie.</p>
+              <p class="card__meta"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#pin"></use></svg> Sfax</p>
+            </div>
+          </article>
+        </li>
+        <li class="card-grid__item" data-category="hopital">
+          <article class="card">
+            <picture class="card__media">
+              <source type="image/webp" srcset="assets/images/hopital-dunes-400.webp 400w, assets/images/hopital-dunes-800.webp 800w" sizes="(min-width: 72rem) 22rem, (min-width: 48em) 45vw, 100vw">
+              <img src="assets/images/hopital-dunes-800.jpg" width="800" height="600" alt="Illustration d'un grand hôpital blanc avec un panneau H rouge" loading="lazy" decoding="async">
+            </picture>
+            <div class="card__body">
+              <span class="badge">À l'hôpital</span>
+              <h2 class="card__title">
+                <a class="card__link" href="centre.html?id=hopital-dunes">Unité de collecte de l'hôpital des Dunes</a>
+              </h2>
+              <p class="card__text">Une unité ouverte 7 jours sur 7, essentielle pour les urgences de la région.</p>
+              <p class="card__meta"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#pin"></use></svg> Sousse</p>
+            </div>
+          </article>
+        </li>
+        <li class="card-grid__item" data-category="fixe">
+          <article class="card">
+            <picture class="card__media">
+              <source type="image/webp" srcset="assets/images/nabeul-400.webp 400w, assets/images/nabeul-800.webp 800w" sizes="(min-width: 72rem) 22rem, (min-width: 48em) 45vw, 100vw">
+              <img src="assets/images/nabeul-800.jpg" width="800" height="600" alt="Illustration d'une petite maison blanche aux volets bleus avec une goutte rouge" loading="lazy" decoding="async">
+            </picture>
+            <div class="card__body">
+              <span class="badge">Centre fixe</span>
+              <h2 class="card__title">
+                <a class="card__link" href="centre.html?id=nabeul">Centre de don de Nabeul</a>
+              </h2>
+              <p class="card__text">Un centre à taille humaine où l'équipe connaît beaucoup de donneurs réguliers par leur prénom.</p>
+              <p class="card__meta"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#pin"></use></svg> Nabeul</p>
+            </div>
+          </article>
+        </li>
+        <li class="card-grid__item" data-category="mobile">
+          <article class="card">
+            <picture class="card__media">
+              <source type="image/webp" srcset="assets/images/bus-campus-400.webp 400w, assets/images/bus-campus-800.webp 800w" sizes="(min-width: 72rem) 22rem, (min-width: 48em) 45vw, 100vw">
+              <img src="assets/images/bus-campus-800.jpg" width="800" height="600" alt="Illustration d'un bus de collecte blanc décoré d'une goutte rouge" loading="lazy" decoding="async">
+            </picture>
+            <div class="card__body">
+              <span class="badge">Collecte mobile</span>
+              <h2 class="card__title">
+                <a class="card__link" href="centre.html?id=bus-campus">Bus du don – Campus universitaire</a>
+              </h2>
+              <p class="card__text">Le bus du don s'installe sur le campus une fois par mois pour les étudiants et le personnel.</p>
+              <p class="card__meta"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#pin"></use></svg> Manouba</p>
+            </div>
+          </article>
+        </li>
+        <li class="card-grid__item" data-category="mobile">
+          <article class="card">
+            <picture class="card__media">
+              <source type="image/webp" srcset="assets/images/bus-lac-400.webp 400w, assets/images/bus-lac-800.webp 800w" sizes="(min-width: 72rem) 22rem, (min-width: 48em) 45vw, 100vw">
+              <img src="assets/images/bus-lac-800.jpg" width="800" height="600" alt="Illustration d'un bus de collecte au bord d'un lac" loading="lazy" decoding="async">
+            </picture>
+            <div class="card__body">
+              <span class="badge">Collecte mobile</span>
+              <h2 class="card__title">
+                <a class="card__link" href="centre.html?id=bus-lac">Bus du don – Les Berges du Lac</a>
+              </h2>
+              <p class="card__text">Un rendez-vous du week-end au bord du lac, pensé pour les personnes qui travaillent en semaine.</p>
+              <p class="card__meta"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#pin"></use></svg> Tunis</p>
+            </div>
+          </article>
+        </li>
+        <li class="card-grid__item" data-category="mobile">
+          <article class="card">
+            <picture class="card__media">
+              <source type="image/webp" srcset="assets/images/bizerte-corniche-400.webp 400w, assets/images/bizerte-corniche-800.webp 800w" sizes="(min-width: 72rem) 22rem, (min-width: 48em) 45vw, 100vw">
+              <img src="assets/images/bizerte-corniche-800.jpg" width="800" height="600" alt="Illustration d'une tente de collecte blanche au bord de la mer" loading="lazy" decoding="async">
+            </picture>
+            <div class="card__body">
+              <span class="badge">Collecte mobile</span>
+              <h2 class="card__title">
+                <a class="card__link" href="centre.html?id=bizerte-corniche">Collecte mobile de Bizerte – Corniche</a>
+              </h2>
+              <p class="card__text">Une collecte en plein air organisée avec les associations de la ville.</p>
+              <p class="card__meta"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#pin"></use></svg> Bizerte</p>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div>
+          <p class="logo"><svg class="icon logo__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#logo"></use></svg><span>Goutte de Vie</span></p>
+          <p class="site-footer__text">Projet étudiant d'intégration web. Les centres présentés sont fictifs ; les informations médicales sont données à titre indicatif.</p>
+        </div>
+
+        <nav aria-label="Liens du pied de page">
+          <h2 class="site-footer__title">Plan du site</h2>
+          <ul class="site-footer__list">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="centres.html">Centres de don</a></li>
+            <li><a href="don.html">Le don étape par étape</a></li>
+            <li><a href="rendez-vous.html">Prendre rendez-vous</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="site-footer__title">Contact</h2>
+          <address>
+            Réseau Goutte de Vie, Tunis<br>
+            <a href="mailto:contact@goutte-de-vie.example">contact@goutte-de-vie.example</a>
+          </address>
+        </div>
+      </div>
+
+      <p class="site-footer__copy">© 2026 Goutte de Vie – Pour donner réellement votre sang, adressez-vous au Centre national de transfusion sanguine.</p>
+    </div>
+  </footer>
+</body>
+</html>
