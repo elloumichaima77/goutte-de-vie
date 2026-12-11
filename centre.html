@@ -114,6 +114,19 @@
           <a href="centres.html">← Retour à la liste des centres</a>
         </aside>
       </article>
+
+      <!-- Liens vers le centre précédent et le centre suivant (remplis par JavaScript) -->
+      <nav class="centre-nav" aria-label="Autres centres" data-centre-nav hidden>
+        <a class="centre-nav__link" data-nav="previous" href="centres.html">← <span data-nav-name>Centre précédent</span></a>
+        <a class="centre-nav__link" data-nav="next" href="centres.html"><span data-nav-name>Centre suivant</span> →</a>
+      </nav>
+
+      <!-- Affiché par JavaScript si l'identifiant de l'URL n'existe pas -->
+      <div class="centre-missing" data-centre-missing hidden>
+        <h2>Centre introuvable</h2>
+        <p>Ce centre n'existe pas ou n'est plus disponible.</p>
+        <a class="button" href="centres.html">Voir tous les centres</a>
+      </div>
     </div>
   </main>
 
