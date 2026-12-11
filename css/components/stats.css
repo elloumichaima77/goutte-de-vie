@@ -18,6 +18,12 @@
     border-radius: var(--radius-card);
     background: var(--color-accent-soft);
     border-inline-start: 4px solid var(--color-primary);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+    /* Micro-interaction : le chiffre se soulève au survol */
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+    }
   }
 
   .stats__value {
