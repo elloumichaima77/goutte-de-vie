@@ -22,6 +22,6 @@ import { initFilter } from "./modules/filter.js";
 initFilter();
 
 // ---------- Fiche d'un centre (Eya) ----------
-// import { initCentreDetail } from "./modules/centre-detail.js";
+import { initCentreDetail } from "./modules/centre-detail.js";
 
-// initCentreDetail();
+initCentreDetail();
