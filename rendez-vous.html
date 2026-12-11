@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prendre rendez-vous | Goutte de Vie</title>
+  <meta name="description" content="Formulaire de prise de rendez-vous pour un don de sang dans un centre du réseau Goutte de Vie.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- 2 polices maximum : DM Sans (titres) et Inter (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&amp;family=Inter:wght@400;600;700&amp;display=swap">
+
+  <link rel="stylesheet" href="css/main.css">
+
+  <!-- Applique le thème mémorisé avant l'affichage (évite un flash) -->
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme) document.documentElement.dataset.theme = theme;
+    } catch (error) {}
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <svg class="icon logo__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#logo"></use></svg>
+        <span>Goutte de Vie</span>
+      </a>
+
+      <div class="site-header__actions">
+        <!-- Boutons cachés par défaut : JavaScript les affiche -->
+        <button class="button button--icon theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>
+          <svg class="icon icon--moon" aria-hidden="true"><use href="assets/icons/sprite.svg#moon"></use></svg>
+          <svg class="icon icon--sun" aria-hidden="true"><use href="assets/icons/sprite.svg#sun"></use></svg>
+          <span class="visually-hidden">Mode sombre</span>
+        </button>
+        <button class="button button--outline menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" hidden>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#menu"></use></svg>
+          Menu
+        </button>
+      </div>
+
+      <nav class="nav" id="site-nav" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Accueil</a></li>
+          <li><a class="nav__link" href="centres.html">Centres</a></li>
+          <li><a class="nav__link" href="don.html">Le don</a></li>
+          <li><a class="nav__link" href="rendez-vous.html" aria-current="page">Prendre rendez-vous</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="container">
+      <div class="page-header">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <ol class="breadcrumb__list">
+      <li class="breadcrumb__item"><a href="index.html">Accueil</a></li>
+      <li class="breadcrumb__item" aria-current="page">Prendre rendez-vous</li>
+    </ol>
+  </nav>
+        <h1>Prendre rendez-vous</h1>
+        <p class="text-muted">
+          Choisissez un centre, une date et un créneau : nous vous confirmons votre rendez-vous par e-mail.
+        </p>
+      </div>
+
+      <div class="contact-layout">
+        <form class="form" action="#" method="post" data-form>
+          <p class="form__note">Les champs marqués « obligatoire » doivent être remplis.</p>
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Vos coordonnées</legend>
+
+            <div class="field">
+              <label class="field__label" for="nom">Nom complet <span class="field__hint">(obligatoire)</span></label>
+              <input class="field__input" type="text" id="nom" name="nom" autocomplete="name" required aria-describedby="nom-error">
+              <p class="field__error" id="nom-error"></p>
+            </div>
+
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="email">E-mail <span class="field__hint">(obligatoire)</span></label>
+                <input class="field__input" type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+                <p class="field__error" id="email-error"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="telephone">Téléphone <span class="field__hint">(facultatif)</span></label>
+                <input class="field__input" type="tel" id="telephone" name="telephone" autocomplete="tel">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form__group">
+            <legend class="form__legend">Votre rendez-vous</legend>
+
+            <div class="field">
+              <label class="field__label" for="centre">Centre de don <span class="field__hint">(obligatoire)</span></label>
+              <select class="field__input" id="centre" name="centre" required aria-describedby="centre-error">
+                <option value="">Choisissez un centre</option>
+                <option value="tunis-centre">Centre de don Tunis Centre (Tunis)</option>
+                <option value="el-menzah">Centre de don El Menzah (Ariana)</option>
+                <option value="clinique-amandiers">Point de collecte Clinique des Amandiers (Sfax)</option>
+                <option value="hopital-dunes">Unité de collecte de l'hôpital des Dunes (Sousse)</option>
+                <option value="nabeul">Centre de don de Nabeul (Nabeul)</option>
+                <option value="bus-campus">Bus du don – Campus universitaire (Manouba)</option>
+                <option value="bus-lac">Bus du don – Les Berges du Lac (Tunis)</option>
+                <option value="bizerte-corniche">Collecte mobile de Bizerte – Corniche (Bizerte)</option>
+              </select>
+              <p class="field__error" id="centre-error"></p>
+            </div>
+
+            <div class="form__row">
+              <div class="field">
+                <label class="field__label" for="date">Date <span class="field__hint">(obligatoire)</span></label>
+                <input class="field__input" type="date" id="date" name="date" required aria-describedby="date-error">
+                <p class="field__error" id="date-error"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="creneau">Créneau <span class="field__hint">(obligatoire)</span></label>
+                <select class="field__input" id="creneau" name="creneau" required aria-describedby="creneau-error">
+                  <option value="">Choisissez un créneau</option>
+                  <option value="matin">Matin (8 h – 12 h)</option>
+                  <option value="apres-midi">Après-midi (13 h – 17 h)</option>
+                </select>
+                <p class="field__error" id="creneau-error"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="premier-don">Est-ce votre premier don ? <span class="field__hint">(obligatoire)</span></label>
+              <select class="field__input" id="premier-don" name="premier-don" required aria-describedby="premier-don-error">
+                <option value="">Choisissez une réponse</option>
+                <option value="oui">Oui, c'est mon premier don</option>
+                <option value="non">Non, j'ai déjà donné</option>
+              </select>
+              <p class="field__error" id="premier-don-error"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="message">Message <span class="field__hint">(facultatif)</span></label>
+              <textarea class="field__input" id="message" name="message" rows="4" aria-describedby="message-hint"></textarea>
+              <p class="field__hint" id="message-hint">Une question, un besoin particulier (accessibilité, accompagnement…) ?</p>
+            </div>
+          </fieldset>
+
+          <div class="field field--checkbox">
+            <div class="field__check">
+              <input type="checkbox" id="consentement" name="consentement" required aria-describedby="consentement-error">
+              <label class="field__label" for="consentement">
+                J'accepte que mes données soient utilisées pour organiser mon rendez-vous. (obligatoire)
+              </label>
+            </div>
+            <p class="field__error" id="consentement-error"></p>
+          </div>
+
+          <p class="form-status" role="status" data-form-status></p>
+
+          <div>
+            <button class="button" type="submit">Confirmer mon rendez-vous <svg class="icon icon--arrow" aria-hidden="true"><use href="assets/icons/sprite.svg#arrow"></use></svg></button>
+          </div>
+        </form>
+
+        <aside class="info-box" aria-labelledby="aide-titre">
+          <h2 class="info-box__title" id="aide-titre">Avant de venir</h2>
+          <dl class="info-box__list">
+            <div class="info-box__row">
+              <dt><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#heart"></use></svg> Mangez et buvez</dt>
+              <dd>Ne venez pas à jeun : prenez un repas léger et buvez de l'eau.</dd>
+            </div>
+            <div class="info-box__row">
+              <dt><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#calendar"></use></svg> Pièce d'identité</dt>
+              <dd>Elle est demandée à l'accueil pour tout don.</dd>
+            </div>
+            <div class="info-box__row">
+              <dt><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#clock"></use></svg> Durée</dt>
+              <dd>Prévoyez environ 45 minutes sur place.</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__inner">
+        <div>
+          <p class="logo"><svg class="icon logo__icon" aria-hidden="true"><use href="assets/icons/sprite.svg#logo"></use></svg><span>Goutte de Vie</span></p>
+          <p class="site-footer__text">Projet étudiant d'intégration web. Les centres présentés sont fictifs ; les informations médicales sont données à titre indicatif.</p>
+        </div>
+
+        <nav aria-label="Liens du pied de page">
+          <h2 class="site-footer__title">Plan du site</h2>
+          <ul class="site-footer__list">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="centres.html">Centres de don</a></li>
+            <li><a href="don.html">Le don étape par étape</a></li>
+            <li><a href="rendez-vous.html">Prendre rendez-vous</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="site-footer__title">Contact</h2>
+          <address>
+            Réseau Goutte de Vie, Tunis<br>
+            <a href="mailto:contact@goutte-de-vie.example">contact@goutte-de-vie.example</a>
+          </address>
+        </div>
+      </div>
+
+      <p class="site-footer__copy">© 2026 Goutte de Vie – Pour donner réellement votre sang, adressez-vous au Centre national de transfusion sanguine.</p>
+    </div>
+  </footer>
+</body>
+</html>
