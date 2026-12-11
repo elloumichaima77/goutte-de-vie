@@ -12,6 +12,7 @@ const MESSAGES = {
   rangeUnderflow: "La valeur est trop petite.",
   rangeOverflow: "La valeur est trop grande.",
   tooShort: "Le texte est trop court.",
+  patternMismatch: "Entrez 8 chiffres, sans espace (exemple : 22123456).",
 };
 
 function getMessage(field) {
@@ -53,6 +54,17 @@ export function initForm() {
   const select = form.querySelector("#centre");
   if (centreId && select?.querySelector(`option[value="${CSS.escape(centreId)}"]`)) {
     select.value = centreId;
+  }
+
+  // Compteur de caractères du message
+  const message = form.querySelector("#message");
+  const compteur = form.querySelector("#message-compteur");
+  if (message && compteur) {
+    const updateCompteur = () => {
+      compteur.textContent = `${message.value.length} / ${message.maxLength}`;
+    };
+    message.addEventListener("input", updateCompteur);
+    form.addEventListener("reset", () => setTimeout(updateCompteur));
   }
 
   // Vérification quand l'utilisateur quitte ou modifie un champ
