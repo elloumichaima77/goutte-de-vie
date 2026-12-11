@@ -12,6 +12,7 @@ const MESSAGES = {
   rangeUnderflow: "La valeur est trop petite.",
   rangeOverflow: "La valeur est trop grande.",
   tooShort: "Le texte est trop court.",
+  patternMismatch: "Entrez 8 chiffres, sans espace (exemple : 22123456).",
 };
 
 function getMessage(field) {
